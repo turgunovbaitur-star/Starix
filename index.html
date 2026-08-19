@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STARIX</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 25px 20px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo {
+    color: white;
+}
+
+.container {
+    padding: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.card h2 {
+    margin: 0 0 8px;
+}
+
+.card p {
+    color: #999;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+button {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 15px;
+    background: white;
+    color: black;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.contact {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #aaa;
+}
+
+.contact a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STARIX</div>
+</header>
+
+<div class="container">
+
+    <div class="subtitle">
+        Telegram Stars & Premium
+    </div>
+
+    <div class="card">
+        <h2>Telegram Stars</h2>
+        <p>Выберите Stars и оформите заказ.</p>
+
+        <div class="price">от 100 сом</div>
+
+        <button onclick="order('Telegram Stars')">
+            Заказать
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Telegram Premium</h2>
+        <p>Оформление заказа на Premium.</p>
+
+        <div class="price">от 500 сом</div>
+
+        <button onclick="order('Telegram Premium')">
+            Заказать
+        </button>
+    </div>
+
+    <div class="contact">
+        Поддержка:
+        <a href="https://t.me/styl0z" target="_blank">
+            @styl0z
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    STARIX © 2026
+</footer>
+
+<script>
+function order(product) {
+
+    let username = prompt(
+        "Введите ваш Telegram username:"
+    );
+
+    if (!username) {
+        return;
+    }
+
+    let message =
+        "Здравствуйте! Хочу заказать: " +
+        product +
+        ". Мой username: @" +
+        username;
+
+    let telegram =
+        "https://t.me/styl0z?text=" +
+        encodeURIComponent(message);
+
+    window.open(telegram, "_blank");
+}
+</script>
+
+</body>
+</html>
